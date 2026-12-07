@@ -8,6 +8,7 @@ import com.inn.cafe.Cafe.Management.dto.response.UserResponse;
 import com.inn.cafe.Cafe.Management.jwt.CustomerUsersDetailsService;
 import com.inn.cafe.Cafe.Management.jwt.JwtFilter;
 import com.inn.cafe.Cafe.Management.jwt.JwtUtil;
+import com.inn.cafe.Cafe.Management.pojo.OtpData;
 import com.inn.cafe.Cafe.Management.pojo.User;
 import com.inn.cafe.Cafe.Management.service.OtpService;
 import com.inn.cafe.Cafe.Management.service.UserService;
@@ -23,7 +24,9 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ObjectUtils;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Service
 @Slf4j
@@ -50,6 +53,8 @@ public class UserSeviceImpl implements UserService {
     @Autowired
     private OtpService otpService;
 
+    private final Map<String, OtpData> otpCache = new ConcurrentHashMap<>();
+
     // ---------------- CREATE USER ----------------
     @Override
     @Transactional
@@ -75,6 +80,8 @@ public class UserSeviceImpl implements UserService {
         user.setStatus(CafeConstants.STATUS_FALSE);
 
         userDao.save(user);
+
+        otpCache.remove(dto.email());
         return CafeConstants.USER_SAVED_SUCCESSFULLY;
     }
 

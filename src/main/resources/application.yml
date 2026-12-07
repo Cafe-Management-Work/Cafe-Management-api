@@ -41,3 +41,10 @@ spring:
 cafe:
   reports:
     dir: C:/Users/91994/OneDrive/Desktop/Cafe Management/CafeReports
+
+
+email:
+  verification:
+    enabled: true
+    url: "https://emailreputation.abstractapi.com/v1/"
+    api-key: "0a545a8a59014124a71ef655298fd412"

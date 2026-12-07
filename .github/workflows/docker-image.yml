@@ -58,4 +58,7 @@ jobs:
               -e RDS_PASSWORD="${{ secrets.RDS_PASSWORD }}" \
               -e MAIL_USERNAME="${{ secrets.MAIL_USERNAME }}" \
               -e MAIL_PASSWORD="${{ secrets.MAIL_PASSWORD }}" \
+              -e EMAIL_VERIFICATION_ENABLED="${{ secrets.EMAIL_VERIFICATION_ENABLED }}" \
+              -e EMAIL_VERIFICATION_URL="${{ secrets.EMAIL_VERIFICATION_URL }}" \
+              -e EMAIL_VERIFICATION_API_KEY="${{ secrets.EMAIL_VERIFICATION_API_KEY }}" \
               ${{ secrets.DOCKER_USERNAME }}/cafe-management-api:latest

@@ -44,3 +44,9 @@ spring:
 cafe:
   reports:
     dir: ${CAFE_REPORTS_DIR:/app/CafeReports}
+
+email:
+  verification:
+    enabled: ${EMAIL_VERIFICATION_ENABLED:true}
+    url: ${EMAIL_VERIFICATION_URL:https://emailreputation.abstractapi.com/v1/}
+    api-key: ${EMAIL_VERIFICATION_API_KEY:}

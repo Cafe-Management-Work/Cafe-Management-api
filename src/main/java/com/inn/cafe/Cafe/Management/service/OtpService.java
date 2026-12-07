@@ -134,7 +134,6 @@ public class OtpService {
         return storedData.otp().equals(cleanedOtp) && new Date().before(storedData.expirationTime());
     }
 
-    // Validates and removes OTP from cache upon final signup completion
     public boolean consumeOtp(String email, String submittedOtp) {
         String normalizedEmail = normalizeEmail(email);
         String cleanedOtp = submittedOtp == null ? "" : submittedOtp.trim();
